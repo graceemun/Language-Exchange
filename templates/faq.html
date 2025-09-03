@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Main Menu Page Bootstrap 5</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+<!-- navigation bar with top fixed navigation bar? or sticky bar? -->
+<nav class="navbar navbar-expand-sm bg-light fixed-top">
+    <div class="container-fluid">
+        <!-- logo/name of project & toggle button for when the screen is small -->
+        <a class="navbar-brand" href="#">Language Exchange</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+                <!-- Home -->
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="/mainmenu">Home</a>
+                </li>
+            </ul>
+ <!-- profile icon on the right side of navbar-->
+            <div class="d-flex align-items-center ms-auto" id="profile-settings">
+  <button class="btn btn-primary dropdown-toggle float-right" type="button" id="dmb1" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="bi-person"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dmb1">
+    <a class="dropdown-item" href="/viewprofile">View Profile</a>
+    <a class="dropdown-item" href="/viewprogress">View Progress</a>
+    <div class="dropdown-divider"></div>
+    <a class="dropdown-item" href="/logout">Log Out</a>
+    </ul>
+</div>
+        </div>
+    </div>
+</nav>
+<!-- row with our three things -->
+<div class="container pt-5" style="margin-top: 58px;">
+    <div class="jumbotron mt-4">
+<!--        <p class="lead">Language Exchange</p>-->
+<center>
+        <h1 class="display-4">Frequently Asked Questions</h1>
+        <hr class="my-4">
+        <!-- General Use Questions -->
+        <div class ="card mb-4">
+            <div class="card-body">
+                <h5>General Use</h5>
+            </div>
+            <div class="accordion accordion-flush" id="accordionExample">
+                <div class="accordion-item border-top">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed"
+                                type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne" aria-expanded="false"
+                                aria-controls="collapseOne">
+                            What services do we provide?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse"
+                         data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            We provide video chat connection between two members of the Colorado College Community while also allowing users to set goals and check their adjunct/class requirements.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#collapseTwo"
+                                aria-expanded="false" aria-controls="collapseTwo">
+                            How do I access a video chat room?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse"
+                         data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            One simply has to click on the button below Language Roulette. The user will then be redirected to the corresponding page.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed"
+                                type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseThree" aria-expanded="false"
+                                aria-controls="collapseThree">
+                            How do I set a goal?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse"
+                         data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            One clicks the Progress tab in the navigation bar and then fills out a form to submit. This will allow the user to specify how many times they aim to practice.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed"
+                                type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseFour" aria-expanded="false"
+                                aria-controls="collapseFour">
+                            How can I contact someone from this site?
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse"
+                         data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            You can reach us by sending us an email from the Contact Us page!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Video Chat Management Questions-->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5>Video Chat Management</h5>
+            </div>
+            <div class="accordion accordion-flush" id="accordionExample2">
+                        <div class="accordion-item border-top">
+                                <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button"
+                                                data-bs-toggle="collapse" data-bs-target="#collapseFive"
+                                                aria-expanded="false" aria-controls="collapseFive">
+                                                How can I be sure that I am safe when I use this video chat application?
+                                        </button>
+                                </h2>
+                                <div id="collapseFive" class="accordion-collapse collapse"
+                                        data-bs-parent="#accordionExample2">
+                                        <div class="accordion-body">
+                                                In order to access any part of the website, users must be authenticated through the Central Authentication System (also known as CAS). This means that only members within the Colorado College community are able to access this website. This significantly reduces any risk of suspicious activity within the website since all users will know that the people they are speaking to are members of their own community.
+                                        </div>
+                                </div>
+                        </div>
+                        <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed"
+                                                type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#collapseSix" aria-expanded="false"
+                                                aria-controls="collapseSix">
+                                                What should I do if it takes too long to redirect me to the video chat?
+                                        </button>
+                                </h2>
+                                <div id="collapseSix" class="accordion-collapse collapse"
+                                        data-bs-parent="#accordionExample2">
+                                        <div class="accordion-body">
+                                                Since Language Exchange is still in an early development phase, there is a chance that you will be the only person in the waiting room for a long time. You can continue to wait for an indefinite amount of time, but if you cannot wait, you can leave the waiting room and explore other parts of the website.
+                                        </div>
+                                </div>
+                        </div>
+                        <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed"
+                                                type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#collapseSeven" aria-expanded="false"
+                                                aria-controls="collapseSeven">
+                                                What API was used for the video chat feature?
+                                        </button>
+                                </h2>
+                                <div id="collapseSeven" class="accordion-collapse collapse"
+                                        data-bs-parent="#accordionExample2">
+                                        <div class="accordion-body">
+                                            We used a platform called Agora. They offer various APIs to embed real-time voice, video, interactive streaming, chat, and artificial intelligence capabilities into their applications. Want to know more about them? Click <a href="https://www.agora.io/en/" target="_blank">here</a> to go to their website.
+                                        </div>
+                                </div>
+                        </div>
+            </div>
+        </div>
+        <!-- Colorado College Questions-->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5>CC Student Motivation & Course Connections</h5>
+            </div>
+            <div class="accordion accordion-flush" id="accordionExample3">
+                        <div class="accordion-item border-top">
+                                <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed"
+                                                type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#collapseEight" aria-expanded="false"
+                                                aria-controls="collapseEight">
+                                                What incentives do native speakers have to use this application?
+                                        </button>
+                                </h2>
+                                <div id="collapseEight" class="accordion-collapse collapse"
+                                        data-bs-parent="#accordionExample3">
+                                        <div class="accordion-body">
+                                                Native speakers of any language can be encouraged to use this application as it provides ample opportunity to speak to those with similar language and cultural backgrounds, as well as speak to those who are learning the language. The "Language Roulette" feature caters to users of all different backgrounds since we understand that each user and their experience studying and speaking a language is different. Whether you are a native speaker living outside of the country in which your language is spoken, a native speaker from a multilingual background, an international native speaker, or a student simply learning the language, there will be opportunities to interact with users of different levels.
+                                        </div>
+                                </div>
+                        </div>
+                        <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed"
+                                                type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#collapseNine" aria-expanded="false"
+                                                aria-controls="collapseNine">
+                                            How does this platform connect to adjunct/class work?
+                                        </button>
+                                </h2>
+                                <div id="collapseNine" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample3">
+                                    <div class="accordion-body">
+                                        Cultural Program Coordinators (CPCs) may integrate this platform into their class structure by using it as a supplementary tool for language exposure and practice. For instance, if a student misses an adjunct class, the platform can serve as a meaningful alternative to make up for the absence as it would require them to practice their language speaking skills. Additionally, it can be assigned as homework to reinforce in-class learning through real-time conversations, helping students apply vocabulary, grammar, and cultural knowledge in a practical setting.
+                                    </div>
+                                </div>
+                        </div>
+            </div>
+        </div>
+        <script src=
+"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+                integrity=
+"sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+                crossorigin="anonymous">
+        </script>
+</center>
+        </div>
+</div>
+<!-- footer! -->
+<footer class="text-center text-lg-start bg-body-tertiary text-muted">
+    <section class="">
+        <div class="container text-center mx-auto">
+            <div class="row mt-5 pt-4">
+                <!-- 1st grid column: useful links section -->
+                <div class="col-6">
+                    <h5 class="mb-3">Useful Links</h5>
+                    <p>
+                        <a href="/faq" class="text-reset" style="text-decoration: none;">FAQs</a>
+                    </p>
+                    <p>
+                     <a href="/reportissue" class="text-reset" style="text-decoration: none;">Report an Issue</a>
+                    </p>
+                    <p>
+                        <a href="/resources" class="text-reset" style="text-decoration: none;">Additional Resources</a>
+                    </p>
+                </div>
+                <!-- 2nd grid column: useful links section -->
+                <div class="col-6">
+                    <h5 class="mb-3">About Us</h5>
+                    <p>
+                        <a href="/ouraim" class="text-reset" style="text-decoration: none;">Our Aim</a>
+                    </p>
+                    <p>
+                        <a href="/ourteam" class="text-reset" style="text-decoration: none;">Our Team</a>
+                    </p>
+                    <p>
+                        <a href="/contactus" class="text-reset" style="text-decoration: none;">Contact Us</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</footer>
+</body>
+</html>
+

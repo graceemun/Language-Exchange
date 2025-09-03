@@ -1,0 +1,26 @@
+{
+  "name": "agora_web_quickstart",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Creating HTTPS Server for Agora",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "vite --host 0.0.0.0 --port 5000 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "agora-access-token": "^2.0.4",
+    "agora-rtc-sdk-ng": "^4.22.2",
+    "agora-token": "^2.0.3",
+    "body-parser": "^1.20.3",
+    "express": "^4.21.1",
+    "request": "^2.88.2"
+  },
+  "devDependencies": {
+    "vite": "^6.0.1"
+  },
+  "author": "Colorado College",
+  "license": "ISC"
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+    <title>User Language Fluency</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Here we are getting people's information regarding their language experience so that we know who to pull during the waiting room -->
+</head>
+
+<!-- toast message -->
+<div class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 11; margin-top: 70px;">
+    <div id="successToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                Your data was saved successfully!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<body>
+<!-- navigation bar with top fixed navigation bar? or sticky bar? -->
+<nav class="navbar navbar-expand-sm bg-light fixed-top">
+    <div class="container-fluid">
+        <!-- logo/name of project & toggle button for when the screen is small -->
+        <a class="navbar-brand" href="#">Language Exchange</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+                <!-- Home -->
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="/mainmenu">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="/progress">Progress</a>
+                </li>
+            </ul>
+
+<!-- profile icon on the right side of navbar-->
+
+<div class="d-flex align-items-center ms-auto" id="profile-settings">
+
+
+  <button class="btn btn-primary dropdown-toggle float-right" type="button" id="dmb1" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="bi bi-person"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dmb1">
+    <a class="dropdown-item" href="/languagefluency">Edit Profile</a>
+    <div class="dropdown-divider"></div>
+    <a class="dropdown-item" href="/logout">Log Out</a>
+    </ul>
+</div>
+        </div>
+    </div>
+</nav>
+
+<div class="container pt-5" style="margin-top: 58px;">
+        <style>h1 {text-align: center;}</style>
+        <h1 class="display-4">User Language Fluency</h1>
+        <hr class="my-4">
+
+        <style>h4 {text-align: center;}</style>
+        <h4>Please specify your language fluency!</h4>
+
+        <style>h6 {text-align: center;}</style>
+        <h6><small class = "text-muted">Whether this is your first time or you're a returning user, this form will update any of your previous answers if they already exist in the database.</h6>
+
+
+        <form action="/submit_languagefluency" method="POST" id="add_form">
+            <div id="rows_container">
+                <div class="row justify-content-center w-100 pt-3 lang_row">
+                    <!-- language select -->
+                    <div class="col-md-3 mb-3">
+                        <select class="form-select" name="Language" aria-label="inputGroupSelect1">
+                            <option selected>Language</option>
+                            <option value="English">English</option>
+                            <option value="Spanish">Spanish</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Japanese">Japanese</option>
+                        </select>
+                    </div>
+
+                    <!-- language proficiency-->
+                    <div class="col-md-3 mb-3">
+                        <select class="form-select" name="ProficiencyLevel" aria-label="inputGroupSelect2">
+                            <option selected>Proficiency Level</option>
+                            <option value="No Experience">No Experience</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Lower Intermediate">Lower Intermediate</option>
+                            <option value="Upper Intermediate">Upper Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                            <option value="Native Speaker">Native Speaker</option>
+                        </select>
+                    </div>
+
+                    <!--button to add more languages-->
+                    <div class="col-md-2 mb-3 d-grid">
+                        <button type="button" class="btn btn-outline-success add_lang_btn">Add Language</button>
+                    </div>
+                </div>
+            </div>
+            <!-- submit button-->
+            <div class="mb-3 pt-2 text-center">
+                <input type="submit" value="Submit" class="btn btn-primary w-25">
+            </div>
+        </form>
+</div>
+
+<script>
+        const rowsContainer = document.getElementById("rows_container");
+
+        function createLangRow(isLastRow = false){
+            const row = document.createElement("div");
+            row.className = "row justify-content-center w-100 mb-2 lang_row";
+
+            row.innerHTML = `
+                <!-- language select -->
+                <div class="col-md-3 mb-3">
+                    <select class="form-select" name="Language" aria-label="inputGroupSelect1">
+                        <option selected>Language</option>
+                        <option value="English">English</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="Chinese">Chinese</option>
+                        <option value="Japanese">Japanese</option>
+                    </select>
+                </div>
+
+                <!-- language proficiency-->
+                <div class="col-md-3 mb-3">
+                    <select class="form-select" name="ProficiencyLevel" aria-label="inputGroupSelect2">
+                        <option selected>Proficiency Level</option>
+                        <option value="No Experience">No Experience</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Lower Intermediate">Lower Intermediate</option>
+                        <option value="Upper Intermediate">Upper Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                        <option value="Native Speaker">Native Speaker</option>
+                    </select>
+                </div>
+
+                <!--button to remove languages-->
+                <div class="col-md-2 mb-3 d-grid">
+                    <button type ="button" class="btn ${isLastRow ? 'btn-outline-success' : 'btn-outline-danger'} add_lang_btn">
+                    ${isLastRow ? 'Add Language' : 'Remove'}
+                    </button>
+                </div>
+            `;
+            return row;
+        }
+
+        function updateLanguageOptions(){
+            const allSelects = document.querySelectorAll("select[aria-label='inputGroupSelect1']");
+            const selectedValues = Array.from(allSelects)
+                .map(select => select.value)
+                .filter(val => val !== "");
+
+            allSelects.forEach(currentSelect => {
+                const currentValue = currentSelect.value;
+
+                currentSelect.querySelectorAll("option").forEach(option => {
+                    if (option.value === "") return;
+
+                    // disable the option if selected in another dropdown
+                    option.disabled = selectedValues.includes(option.value) && option.value !== currentValue;
+                });
+            });
+        }
+
+        rowsContainer.addEventListener("click", (e) => {
+            if (e.target.classList.contains("add_lang_btn")) {
+                const allButtons = rowsContainer.querySelectorAll(".add_lang_btn");
+                const clickedBtn = e.target;
+
+            // if add language is clicked, select must be filled out
+            if (clickedBtn.classList.contains("btn-outline-success")) {
+                // select component must be filled out
+                const currentRow = clickedBtn.closest(".lang_row");
+                const selects = currentRow.querySelectorAll("select");
+
+                const language = selects[0].value;
+                const proficiency = selects[1].value;
+
+                if (language === "Language" || proficiency === "Proficiency Level") {
+                    alert("Please select both Language and Proficiency Level before adding another.");
+                    return;
+                }
+
+                // convert current add button to remove
+                clickedBtn.classList.remove("btn-outline-success");
+                clickedBtn.classList.add("btn-outline-danger");
+                clickedBtn.textContent = "Remove";
+
+                // add new blank row with new add Language button with lang options updated
+                const newRow = createLangRow(true);
+                rowsContainer.appendChild(newRow);
+                updateLanguageOptions();
+            }
+
+            // if remove is clicked
+            else if (clickedBtn.classList.contains("btn-outline-danger")) {
+                const row = clickedBtn.closest(".row");
+                row.remove();
+                updateLanguageOptions();
+
+                // ensure the last row always has "Add Language"
+                const remainingButtons = rowsContainer.querySelectorAll(".add_lang_btn");
+                if (remainingButtons.length) {
+                    remainingButtons.forEach((btn, index) => {
+                        const isLast = index === remainingButtons.length - 1;
+                        btn.className = `btn ${isLast ? 'btn-outline-success' : 'btn-outline-danger'} add_lang_btn`;
+                        btn.textContent = isLast ? "Add Language" : "Remove";
+                    });
+                }
+            }
+        }
+        });
+
+        document.getElementById("add_form").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const rows = document.querySelectorAll(".lang_row");
+            const languages = [];
+
+            rows.forEach(row => {
+                const language = row.querySelector('select[name="Language"]').value;
+                const proficiency = row.querySelector('select[name="ProficiencyLevel"]').value;
+
+                // skip incomplete rows
+                if (language && proficiency) {
+                    languages.push({
+                        language: language,
+                        proficiency: proficiency
+                    });
+                }
+            });
+
+            console.log("Languages being submitted:", languages);
+            fetch("/submit_languagefluency", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ languages: languages })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // alert(data.message); // or redirect
+                const toastEl = document.getElementById('successToast');
+                const toast = new bootstrap.Toast(toastEl);
+                toast.show();
+            })
+            .catch(error => {
+                console.error("Error submitting data:", error);
+            });
+
+        });
+</script>
+
+<!-- footer! -->
+<footer class="text-center text-lg-start bg-body-tertiary text-muted">
+    <section class="">
+        <div class="container text-center mx-auto">
+            <div class="row mt-5 pt-4">
+                <!-- 1st grid column: useful links section -->
+                <div class="col-6">
+                    <h5 class="mb-3">Useful Links</h5>
+                    <p>
+                        <a href="/faq" class="text-reset" style="text-decoration: none;">FAQs</a>
+                    </p>
+                    <p>
+                        <a href="/helpandsupport" class="text-reset" style="text-decoration: none;">Help & Support</a>
+                    </p>
+                    <p>
+                        <a href="/resources" class="text-reset" style="text-decoration: none;">Additional Resources</a>
+                    </p>
+                </div>
+
+                <!-- 2nd grid column: useful links section -->
+                <div class="col-6">
+                    <h5 class="mb-3">About Us</h5>
+                    <p>
+                        <a href="/ouraim" class="text-reset" style="text-decoration: none;">Our Aim</a>
+                    </p>
+                    <p>
+                        <a href="/ourteam" class="text-reset" style="text-decoration: none;">Our Team</a>
+                    </p>
+                    <p>
+                        <a href="/contactus" class="text-reset" style="text-decoration: none;">Contact Us</a>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+</footer>
+</body>
+</html>
+
